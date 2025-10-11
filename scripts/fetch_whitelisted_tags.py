@@ -33,12 +33,13 @@ import requests
 
 # TODO: move this to base/configs/whitelisted_custom_tag_remotes.json
 remotes = [
-    "ardupilot",
-    "tridge",
-    "peterbarker",
-    "rmackay9",
-    "shiv-tyagi",
-    "andyp1per",
+    # "ardupilot",
+    # "tridge",
+    # "peterbarker",
+    # "rmackay9",
+    # "shiv-tyagi",
+    # "andyp1per",
+    "CO-CF-TECHNO4",
 ]
 
 vehicles = [
@@ -59,15 +60,17 @@ def fetch_tags_from_github(remote):
     See https://docs.github.com/en/rest/git/refs?apiVersion=2022-11-28
     for more details
     """
-    url = f'https://api.github.com/repos/{remote}/ardupilot/git/refs/tags'
+    url = f'https://api.github.com/repos/CO-CF-TECHNO4/ardupilot/git/refs/tags'
     headers = {
         'X-GitHub-Api-Version': '2022-11-28',
         'Accept': 'application/vnd.github+json'
     }
 
-    token = os.getenv("CBS_GITHUB_ACCESS_TOKEN")
-    if token:
-        headers['Authorization'] = f"Bearer {token}"
+    print("ZUKO")
+
+    # token = os.getenv("CBS_GITHUB_ACCESS_TOKEN")
+    # if token:
+    #     headers['Authorization'] = f"Bearer {token}"
 
     response = requests.get(url=url, headers=headers)
     if response.status_code != 200:
@@ -199,8 +202,11 @@ def write_remotes_json_file(path, remotes_json_obj):
 def update_remotes_json(path, new_versions_map):
     """Update remotes.json with the versions listed in new_versions_map
     """
+    
     remotes_json_obj = read_remotes_json_file(path)
 
+    print("ALLO!!!")
+    print(read_remotes_json_file(path))
     # create a dict remote names mapped to the objects containing the
     # information about that remote in remotes_json_obj to avoid
     # iterating over the list to access the object every time

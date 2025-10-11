@@ -167,15 +167,26 @@ class APSourceMetadataFetcher:
         Raises:
             RuntimeError: If the method is called when caching is disabled.
         """
+
+        print("AMAMAHERE_01")
         if not self.caching_enabled:
             raise RuntimeError("Should not be called with caching disabled.")
+            print("AMAMAHERE_02")
 
         key = self.__build_options_key(commit_id=commit_id)
-        self.logger.debug(
-            f"Getting cached build options for commit id {commit_id}, "
-            f"Redis Key: {key}"
-        )
+        print("AMAMAHERE_03")
+        print(key)
+
+        # self.logger.debug(
+        #     f"Getting cached build options for commit id {commit_id}, "
+        #     f"Redis Key: {key}"
+        # )
         value = self.__redis_client.get(key)
+
+        # value = "ZALUPA"
+        print("AMAMAHERE_04")
+        print(value)
+
         self.logger.debug(f"Got value {value} at key {key}")
         return dill.loads(value) if value else None
 
@@ -421,6 +432,8 @@ class APSourceMetadataFetcher:
 
     def get_build_options_at_commit(self, remote: str,
                                     commit_ref: str) -> list:
+
+                                    
         """
         Retrieves a list of build options available at a specified commit.
         If caching is enabled, this would first look in the cache for
@@ -435,43 +448,62 @@ class APSourceMetadataFetcher:
         Returns:
             list: A list of build options available at the specified commit.
         """
+
+        print("AMAHERE_0")
         tstart = time.time()
+        print("AMAHERE_01")
 
         if not self.caching_enabled:
             build_options = self.__get_build_options_at_commit_from_repo(
                 remote=remote,
                 commit_ref=commit_ref,
             )
+            print("AMAHERE_02")
+            print(build_options)
             self.logger.debug(
                 f"Took {(time.time() - tstart)} seconds to get build options"
             )
+            print("AMAHERE_03")
             return build_options
 
         commid_id = self.repo.commit_id_for_remote_ref(
             remote=remote,
             commit_ref=commit_ref,
         )
+        print("AMAHERE_04")
+        print(commid_id)
+
 
         self.logger.debug(f"Fetching build options for commit {commid_id}.")
         cached_build_options = self.__get_build_options_at_commit_from_cache(
             commit_id=commid_id
         )
+        print("AMAHERE_05")
+        print(cached_build_options)
 
         if cached_build_options:
             build_options = cached_build_options
+            print("AMAHERE_06")
         else:
             self.logger.debug(
                 "Cache miss. Fetching build options from repo for "
                 f"commit {commid_id}."
             )
+
             build_options = self.__get_build_options_at_commit_from_repo(
                 remote=remote,
                 commit_ref=commid_id,
             )
+
+            print("AMAHERE_07")
+
             self.__cache_build_options_at_commit(
                 build_options=build_options,
                 commit_id=commid_id,
             )
+            print("AMAHERE_08")
+            print(build_options)
+
 
         self.logger.debug(
             f"Took {(time.time() - tstart)} seconds to get build options"

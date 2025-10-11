@@ -78,6 +78,7 @@ function updateBuildsTable(builds) {
                                 <td class="align-middle"><span class="badge text-bg-${status_color}">${build_info['progress']['state']}</span></td>
                                 <td class="align-middle">${build_age}</td>
                                 <td class="align-middle"><a href="https://github.com/ArduPilot/ardupilot/commit/${build_info['git_hash']}">${build_info['git_hash'].substring(0,8)}</a></td>
+                                <td class="align-middle"><a href="https://github.com/CO-CF-TECHNO4/ardupilot/">HARDCODED</a></td>
                                 <td class="align-middle">${build_info['board']}</td>
                                 <td class="align-middle">${build_info['vehicle']}</td>
                                 <td class="align-middle" id="${row_num}_features">

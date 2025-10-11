@@ -59,7 +59,7 @@ builds_dict = {}
 REMOTES = None
 
 repo = ap_git.GitRepo.clone_if_needed(
-    source="https://github.com/ardupilot/ardupilot.git",
+    source="https://github.com/CO-CF-TECHNO4/ardupilot",
     dest=sourcedir,
     recurse_submodules=True,
 )
@@ -68,7 +68,7 @@ ap_src_metadata_fetcher = metadata_manager.APSourceMetadataFetcher(
     ap_repo=repo,
     caching_enabled=True,
     redis_host=os.getenv('CBS_REDIS_HOST', default='localhost'),
-    redis_port=os.getenv('CBS_REDIS_PORT', default='6379'),
+    redis_port=os.getenv('CBS_REDIS_PORT', default='5000'),
 )
 versions_fetcher = metadata_manager.VersionsFetcher(
     remotes_json_path=os.path.join(basedir, 'configs', 'remotes.json'),
@@ -102,6 +102,7 @@ if os.getenv('CBS_ENABLE_INBUILT_BUILDER', default='1') == '1':
 app = Flask(__name__, template_folder='templates')
 
 versions_fetcher.reload_remotes_json()
+app.logger.info(versions_fetcher.reload_remotes_json())
 app.logger.info('Python version is: %s' % sys.version)
 
 def get_auth_token():
@@ -135,34 +136,65 @@ def generate():
     try:
         version = request.form['version']
         remote_name, commit_ref = version.split('/', 1)
+
+        print("REMOTENNNNAME")
+        print(remote_name)
+        print(commit_ref)
+        print(remote_name, commit_ref)
+
+        print("Hewyuysaui")
+        print(version)
+        print("BNalsk")
+        print(commit_ref)
+        
         remote_info = versions_fetcher.get_remote_info(remote_name)
+
+        print("REMOTE_INFO")
+        print(remote_info)
 
         if remote_info is None:
             raise Exception(f"Remote {remote_name} is not whitelisted.")
 
         vehicle = request.form['vehicle']
         version_info = versions_fetcher.get_version_info(
-            vehicle_name=vehicle,
-            remote=remote_name,
-            commit_ref=commit_ref
+            vehicle_name='Copter',
+            remote="ardupilot",
+            commit_ref="refs/heads/master"
         )
+
+        print("LALKA0")
+        print(version_info)
 
         if version_info is None:
             raise Exception("Commit reference invalid or not listed to be built for given vehicle for remote")
 
-        board = request.form['board']
-        boards_at_commit = ap_src_metadata_fetcher.get_boards(
-            remote=remote_name,
-            commit_ref=commit_ref,
-            vehicle=vehicle,
-        )
-        if board not in boards_at_commit:
-            raise Exception("bad board")
+        print("LALKA1")
+        print(request.form)
+
+        print("Lalak 11")
+        # print(ap_src_metadata_fetcher.get_boards(remote=remote_name,commit_ref=commit_ref,vehicle=vehicle,))
+
+        board = "Copter"
+        
+        # request.form['board']
+        # boards_at_commit = ap_src_metadata_fetcher.get_boards(
+        #     remote=remote_name,
+        #     commit_ref=commit_ref,
+        #     vehicle=vehicle,
+        # )
+
+        print("LALKA2")
+        print(request.form)
+
+        # if board not in boards_at_commit:
+        #     raise Exception("bad board")
 
         all_features = ap_src_metadata_fetcher.get_build_options_at_commit(
-            remote=remote_name,
-            commit_ref=commit_ref
+            remote="ardupilot",
+            commit_ref="refs/heads/master"
         )
+        print("LALKA220")
+        print(all_features)
 
         chosen_defines = {
             feature.define
@@ -182,6 +214,8 @@ def generate():
             board=board,
             selected_features=chosen_defines
         )
+        print("LALKA3")
+        print(build_info)
 
         forwarded_for = request.headers.get('X-Forwarded-For', None)
         if forwarded_for:
@@ -193,6 +227,9 @@ def generate():
             build_info=build_info,
             client_ip=client_ip,
         )
+
+        print("LALKA47443")
+        print(build_id)
 
         app.logger.info('Redirecting to /viewlog')
         return redirect('/viewlog/'+build_id)
@@ -364,4 +401,4 @@ def get_build_by_id(build_id):
     return jsonify(response), 200
 
 if __name__ == '__main__':
-    app.run()
+    app.run(debug=True)
