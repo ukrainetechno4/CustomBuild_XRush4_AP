@@ -33,12 +33,13 @@ import requests
 
 # TODO: move this to base/configs/whitelisted_custom_tag_remotes.json
 remotes = [
-    "ardupilot",
-    "tridge",
-    "peterbarker",
-    "rmackay9",
-    "shiv-tyagi",
-    "andyp1per",
+    # "ardupilot",
+    # "tridge",
+    # "peterbarker",
+    # "rmackay9",
+    # "shiv-tyagi",
+    # "andyp1per",
+    "CO-CF-TECHNO4",
 ]
 
 vehicles = [
