@@ -216,21 +216,23 @@ class Builder:
             shutil.rmtree(p)
             Path.mkdir(p)
 
-    def __uploadtoFTP(self, bildfilepath: str, buildfilename: str) -> None:
-        HOSTNAME = '127.0.0.1'
-        USERNAME = 'techno4-xrush4-ap7'
-        PASSWORD = '9M1x1TO2raiFnmFb9s0t'
+    def __uploadtoFTP(self, bildfilepath: str) -> None:
+        HOSTNAME = 'localhost'
+        USERNAME = 'jo0mito-ap'
+        PASSWORD = 'aj7CZXEw6uUc9AhxaiND'
 
         LOCAL_FILE_PATH = bildfilepath
-        REMOTE_FILE_PATH = buildfilename
+
+        print("LOCAL_FILE_PATH")
+        print(LOCAL_FILE_PATH)
 
         try:
             with ftplib.FTP(HOSTNAME) as ftp:
                 ftp.login(user=USERNAME, passwd=PASSWORD)
                 print(f"Logged in to {HOSTNAME} as {USERNAME}")
                 with open(LOCAL_FILE_PATH, 'rb') as f:
-                    ftp.storbinary(f'STOR {REMOTE_FILE_PATH}', f)
-                    print(f"✅ Success: Uploaded '{LOCAL_FILE_PATH}' to '{REMOTE_FILE_PATH}'")
+                    ftp.storbinary(f'STOR {LOCAL_FILE_PATH}', f)
+                    print(f"✅ Success: Uploaded '{LOCAL_FILE_PATH}'")
 
         except FileNotFoundError:
             print(f"Error: Local file not found at '{LOCAL_FILE_PATH}'")
@@ -286,9 +288,10 @@ class Builder:
         with tarfile.open(archive_path, "w:gz") as tar:
             for file in files_to_include:
                 arcname = f"{build_id}/{os.path.basename(file)}"
+                print(f"Added {file} as {arcname}")
                 self.logger.debug(f"Added {file} as {arcname}")
                 tar.add(file, arcname=arcname)
-                self.__uploadtoFTP(archive_path, arcname)
+                self.__uploadtoFTP(archive_path)
 
         self.logger.info(f"Generated {archive_path}.")
 

@@ -201,6 +201,7 @@ async function tryAutoDownload(buildId) {
 
     try {
         const apiUrl = `https://xrush4-ap7.techno4.online/${buildId}`
+        // const apiUrl = `/builds/${buildId}`
         const response = await fetch(apiUrl);
         const data = await response.json();
 
