@@ -7,6 +7,7 @@ import os
 import shutil
 import logging
 import tarfile
+import ftplib
 from metadata_manager import (
     APSourceMetadataFetcher as apfetch,
     RemoteInfo,
@@ -215,6 +216,29 @@ class Builder:
             shutil.rmtree(p)
             Path.mkdir(p)
 
+    def __uploadtoFTP(self, bildfilepath: str, buildfilename: str) -> None:
+        HOSTNAME = '127.0.0.1'
+        USERNAME = 'techno4-xrush4-ap7'
+        PASSPHRASE = '9M1x1TO2raiFnmFb9s0t'
+
+        LOCAL_FILE_PATH = bildfilepath
+        REMOTE_FILE_PATH = buildfilename
+
+        try:
+            with ftplib.FTP(HOSTNAME) as ftp:
+                ftp.login(user=USERNAME, passwd=PASSWORD)
+                print(f"Logged in to {HOSTNAME} as {USERNAME}")
+                with open(LOCAL_FILE_PATH, 'rb') as f:
+                    ftp.storbinary(f'STOR {REMOTE_FILE_PATH}', f)
+                    print(f"✅ Success: Uploaded '{LOCAL_FILE_PATH}' to '{REMOTE_FILE_PATH}'")
+
+        except FileNotFoundError:
+            print(f"Error: Local file not found at '{LOCAL_FILE_PATH}'")
+        except ftplib.all_errors as e:
+            print(f"FTP Error: {e}")
+        except Exception as e:
+            print(f"An error occurred: {e}")
+
     def __generate_archive(self, build_id: str) -> None:
         """
         Placeholder for generating the zipped build artifact.
@@ -264,6 +288,8 @@ class Builder:
                 arcname = f"{build_id}/{os.path.basename(file)}"
                 self.logger.debug(f"Added {file} as {arcname}")
                 tar.add(file, arcname=arcname)
+                self.__uploadtoFTP(archive_path, arcname)
+
         self.logger.info(f"Generated {archive_path}.")
 
     def __clean_up_build_workdir(self, build_id: str) -> None:

@@ -21,7 +21,7 @@ if cbs_basedir:
                 os.path.dirname(remotes_json_path),
                 '..',
             ),
-            remote_name="ardupilot",
+            remote_name="CO-CF-TECHNO4",
         )
 
 logging.basicConfig(stream=sys.stderr)

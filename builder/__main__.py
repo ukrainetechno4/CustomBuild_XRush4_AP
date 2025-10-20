@@ -36,7 +36,7 @@ if __name__ == "__main__":
     workdir = os.path.abspath('/workdir')
 
     repo = GitRepo.clone_if_needed(
-        source="https://github.com/ardupilot/ardupilot.git",
+        source="https://github.com/CO-CF-TECHNO4/ardupilot.git",
         dest=os.path.join(workdir, 'ardupilot'),
     )
 

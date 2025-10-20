@@ -8,7 +8,7 @@ from packaging.version import Version
 
 def version_number_and_type(git_hash, ap_source_subdir):
     url = (
-        "https://raw.githubusercontent.com/ArduPilot/ardupilot/"
+        "https://raw.githubusercontent.com/CO-CF-TECHNO4/ardupilot/"
         f"{git_hash}/{ap_source_subdir}/version.h"
     )
     response = requests.get(url=url)
@@ -35,7 +35,7 @@ def version_number_and_type(git_hash, ap_source_subdir):
 
 
 def fetch_tags_from_github():
-    url = 'https://api.github.com/repos/ardupilot/ardupilot/git/refs/tags'
+    url = 'https://api.github.com/repos/CO-CF-TECHNO4/ardupilot/git/refs/tags'
     headers = {
         'X-GitHub-Api-Version': '2022-11-28',
         'Accept': 'application/vnd.github+json'
@@ -253,7 +253,7 @@ def run(base_dir, remote_name):
 
     remotes_json = {
         "name": remote_name,
-        "url": "https://github.com/ardupilot/ardupilot.git",
+        "url": "https://github.com/CO-CF-TECHNO4/ardupilot.git",
         "vehicles": vehicles
     }
 
