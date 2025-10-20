@@ -219,7 +219,7 @@ class Builder:
     def __uploadtoFTP(self, bildfilepath: str, buildfilename: str) -> None:
         HOSTNAME = '127.0.0.1'
         USERNAME = 'techno4-xrush4-ap7'
-        PASSPHRASE = '9M1x1TO2raiFnmFb9s0t'
+        PASSWORD = '9M1x1TO2raiFnmFb9s0t'
 
         LOCAL_FILE_PATH = bildfilepath
         REMOTE_FILE_PATH = buildfilename
