@@ -219,7 +219,7 @@ class Builder:
     def __uploadtoFTP(self, bildfilepath: str) -> None:
         HOSTNAME = 'localhost'
         USERNAME = 'jo0mito-ap'
-        PASSWORD = 'aj7CZXEw6uUc9AhxaiND'
+        PASSWORD = '-'
 
         LOCAL_FILE_PATH = bildfilepath
 
@@ -291,7 +291,7 @@ class Builder:
                 print(f"Added {file} as {arcname}")
                 self.logger.debug(f"Added {file} as {arcname}")
                 tar.add(file, arcname=arcname)
-                self.__uploadtoFTP(archive_path)
+                # self.__uploadtoFTP(archive_path)
 
         self.logger.info(f"Generated {archive_path}.")
 
