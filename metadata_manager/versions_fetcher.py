@@ -314,7 +314,7 @@ class VersionsFetcher:
                 os.path.dirname(self.__remotes_json_path),
                 '..',
             ),
-            remote_name="ardupilot",
+            remote_name="CO-CF-TECHNO4",
         )
         self.reload_remotes_json()
         return
